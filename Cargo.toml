@@ -2,6 +2,7 @@
 name = "number"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
 description = "tired of numberic casts and manual conversions? use composable number!"
 
 [features]
@@ -11,6 +12,7 @@ float = []
 num-bigint = ["dep:num-bigint"]
 num-rational = ["dep:num-rational"]
 num-traits = ["dep:num-traits"]
+numz = ["dep:num-cc"]
 ruint = ["dep:ruint"]
 scale = ["dep:parity-scale-codec"]
 schemars = ["dep:schemars"]
@@ -19,10 +21,11 @@ typical = []
 
 [dependencies]
 borsh = { version = "1.6.1", optional = true }
-malachite-base = "0.9.1"
-malachite-nz = "0.9.1"
-malachite-q = "0.9.1"
-num-bigint = { version = "0.4.6", optional = true }
+malachite-base = "0.15.0"
+malachite-nz = "0.15.0"
+malachite-q = "0.15.0"
+num-bigint = { version = "0.4.8", optional = true }
+num-cc = { git = "https://github.com/dzmitry-lahoda/numz.git", optional = true }
 num-rational = { version = "0.4.2", optional = true }
 num-traits = { version = "0.2.19", optional = true }
 parity-scale-codec = { version = "3.7.5", optional = true }

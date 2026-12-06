@@ -11,6 +11,17 @@ with casts, widening, rounding, or temporary integer types.
 
 All default calculations are exact, until use approximate features.
 
+## `numz` integration
+
+Enable the `numz` Cargo feature to use the `num-cc` traits with `Number`. `CheckedDiv` returns
+the exact rational quotient and returns `None` on division by zero. `DivCeil` rounds the exact
+quotient toward positive infinity and panics on division by zero.
+
+`CheckedAdd`, `CheckedSub`, `SaturatingSub`, and `SaturatingDiv` take `&Number` on both sides to
+satisfy the traits' `Copy` bounds. Their results are owned `Number`s. Rational arithmetic has no
+fixed range, so the saturating operations return exact results. `SaturatingDiv` panics on division
+by zero.
+
 ## Black-Scholes Shape
 
 For production pricing you should use a numeric library with the right floating-point and

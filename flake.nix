@@ -3,10 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, rust-overlay, ... }:
     let
       systems = [
         "aarch64-darwin"
@@ -20,9 +24,22 @@
         nixpkgs.lib.genAttrs systems (
           system:
           function {
-            pkgs = import nixpkgs { inherit system; };
+            pkgs = import nixpkgs {
+              inherit system;
+              overlays = [ rust-overlay.overlays.default ];
+            };
           }
         );
+
+      checkPackages = pkgs: [
+        pkgs.cargo-hack
+        (pkgs.rust-bin.stable."1.100.1".minimal.override {
+          extensions = [
+            "clippy"
+            "rustfmt"
+          ];
+        })
+      ];
     in
     {
       apps = forAllSystems (
@@ -30,13 +47,7 @@
         let
           check = pkgs.writeShellApplication {
             name = "number-check";
-            runtimeInputs = [
-              pkgs.cargo-hack
-              pkgs.rustc
-              pkgs.cargo
-              pkgs.clippy
-              pkgs.rustfmt
-            ];
+            runtimeInputs = checkPackages pkgs;
             text = ''
               cargo number-fmt
               cargo number-clippy
@@ -62,13 +73,7 @@
         { pkgs }:
         {
           default = pkgs.mkShell {
-            packages = [
-              pkgs.cargo-hack
-              pkgs.rustc
-              pkgs.cargo
-              pkgs.clippy
-              pkgs.rustfmt
-            ];
+            packages = checkPackages pkgs;
           };
         }
       );

@@ -595,6 +595,8 @@ mod num_bigint;
 mod num_rational;
 #[cfg(feature = "num-traits")]
 mod num_traits;
+#[cfg(feature = "numz")]
+mod numz;
 #[cfg(any(feature = "borsh", feature = "scale", feature = "typical"))]
 #[path = "encdec/rational_varint.rs"]
 mod rational_varint;
